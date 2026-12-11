@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#cfe7f7">
+<title>Все для сотиков — Ремонт телефонов и аксессуары</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --bg:#eef6fc;
+  --ink:#12314e;
+  --muted:#5b7893;
+  --blue:#2b86c9;
+  --blue-deep:#1b64a4;
+  --navy:#0f2237;
+  --radius:26px;
+  --shadow:0 12px 30px rgba(27,100,164,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 88% -5%, #d3e9f9 0%, transparent 60%),
+    radial-gradient(700px 520px at -10% 35%, #e0f0fb 0%, transparent 55%),
+    var(--bg);
+}
+.page{max-width:480px;margin:0 auto;padding:18px 16px 44px}
+
+/* ---------- ОБЛОЖКА ---------- */
+.cover{
+  position:relative;
+  height:clamp(280px,72vw,360px);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,52,86,.22) 0%,rgba(238,246,252,0) 32%,rgba(238,246,252,.92) 97%);
+}
+.cover-brand{
+  position:absolute;top:20px;left:0;right:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:'Playfair Display',serif;font-weight:600;font-size:13px;
+  letter-spacing:.38em;color:#fff;text-shadow:0 2px 12px rgba(8,38,66,.5);
+}
+.cover-brand .line{height:1px;width:44px}
+.cover-brand .line.l{background:linear-gradient(90deg,transparent,rgba(255,255,255,.85))}
+.cover-brand .line.r{background:linear-gradient(90deg,rgba(255,255,255,.85),transparent)}
+.spark{position:absolute;z-index:2;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.9);animation:twinkle 2.6s ease-in-out infinite}
+.s1{top:64px;left:26px;font-size:18px}
+.s2{top:128px;right:44px;font-size:12px;animation-delay:.9s}
+.s3{bottom:130px;left:64px;font-size:10px;animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- АВАТАР + ЗАГОЛОВКИ ---------- */
+.avatar{display:flex;justify-content:center;margin-top:-72px;position:relative;z-index:3}
+.avatar img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 14px 34px rgba(27,100,164,.28)}
+.brand{
+  margin-top:16px;text-align:center;line-height:1.15;
+  font-family:'Marck Script',cursive;font-size:clamp(40px,11vw,52px);
+  background:linear-gradient(92deg,var(--blue-deep),#63b4e8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.slogan{
+  margin-top:10px;text-align:center;
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
+  color:var(--muted);font-size:16.5px;line-height:1.65;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{
+  font-size:12.5px;font-weight:600;color:var(--blue-deep);
+  background:#fff;border:1px solid #d7e9f7;border-radius:999px;
+  padding:8px 15px;box-shadow:0 4px 12px rgba(27,100,164,.08);
+}
+
+/* ---------- ОТЗЫВЫ ---------- */
+.reviews{
+  margin-top:28px;padding:28px 22px;text-align:center;
+  background:linear-gradient(160deg,#ffffff,#eaf4fc);
+  border:1px solid #dcebf8;border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.reviews h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700}
+.reviews p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.geo-btns{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.geo-btn{
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  background:var(--navy);color:#fff;text-decoration:none;
+  font-weight:700;font-size:15px;padding:15px 18px;border-radius:16px;
+  box-shadow:0 10px 24px rgba(15,34,55,.28);transition:.25s;
+}
+.geo-btn:hover{transform:translateY(-2px);background:#173453}
+.geo-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff}
+.geo-ico.ya{background:#fc3f1d;font-size:15px;font-family:Georgia,serif}
+.geo-ico.gis{background:#00c853;font-size:9.5px;letter-spacing:.4px}
+
+/* ---------- КАРТОЧКИ-ССЫЛКИ ---------- */
+.links{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.link-card{
+  display:flex;align-items:center;gap:14px;
+  background:#fff;border:1px solid #e1eef9;border-radius:20px;padding:15px 17px;
+  text-decoration:none;color:var(--ink);
+  box-shadow:0 6px 18px rgba(27,100,164,.07);transition:.25s;
+}
+.link-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,100,164,.15);border-color:#bcdcf3}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:18px;flex-shrink:0;background:#e8f3fc;color:var(--blue-deep)}
+.ico.vk{background:#e1edfb;color:#2787f5}
+.ico.clock{background:#eae7fb;color:#7a6ff0}
+.ico.phone{background:#e2f5ea;color:#1fa860}
+.ico.user{background:#e1f1fa;color:#3d97d8}
+.txt{flex:1}
+.txt b{display:block;font-size:15.5px;font-weight:700}
+.txt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.arrow{color:#9db8cf;font-size:13px;transition:.25s}
+.link-card:hover .arrow{color:var(--blue);transform:translateX(3px)}
+.link-card.static{cursor:default}
+.link-card.static:hover{transform:none;box-shadow:0 6px 18px rgba(27,100,164,.07)}
+
+footer{margin-top:28px;text-align:center;color:#7f97ac;font-size:12.5px;letter-spacing:.05em}
+
+/* ---------- ПОЯВЛЕНИЕ ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.cover,.avatar,.brand,.slogan,.chips,.reviews,.links,footer{animation:fadeUp .7s ease both}
+.avatar{animation-delay:.08s}.brand{animation-delay:.16s}.slogan{animation-delay:.24s}
+.chips{animation-delay:.3s}.reviews{animation-delay:.38s}.links{animation-delay:.46s}footer{animation-delay:.54s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- Обложка: сохрани фото 4 как img/banner.png -->
+  <section class="cover">
+    <img src="img/banner.png" alt="Ремонт телефонов — опыт работы 20 лет">
+    <div class="cover-brand"><span class="line l"></span>ВСЕ ДЛЯ СОТИКОВ<span class="line r"></span></div>
+    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+  </section>
+
+  <!-- Аватарка: сохрани фото 3 как img/avatar.png -->
+  <div class="avatar"><img src="img/avatar.png" alt="Логотип Все для сотиков"></div>
+
+  <h1 class="brand">Все для сотиков</h1>
+  <p class="slogan">✨ Привет, я Тимур! ✨<br>И это мой магазин аксессуаров для телефонов</p>
+
+  <div class="chips">
+    <span class="chip">🔧 Ремонт за 30 минут</span>
+    <span class="chip">📱 Аксессуары</span>
+    <span class="chip">🛡 Гарантия</span>
+  </div>
+
+  <section class="reviews">
+    <h2>Оцените нас на картах</h2>
+    <p>Будем благодарны за вашу оценку и честный отзыв.<br>Спасибо, что выбираете нас!</p>
+    <div class="geo-btns">
+      <a class="geo-btn" href="https://yandex.ru/maps/org/vse_dlya_sotikov/96687969579?si=tx8kaxtg9q4mhyqbqe5rb3zk8m" target="_blank" rel="noopener">
+        <span class="geo-ico ya">Я</span> Отзыв в Яндекс Картах
+      </a>
+      <a class="geo-btn" href="https://2gis.ru/chajkovskij/firm/70000001103565275?stat=eyJwYXJlbnRUYWJJZCI6IjE0NTFmM2Y0LWU2NmYtNDhhYi1iZWI3LTFjZGY2MjMwOTQxOCIsImZvcmtFdmVudE9yZGluYWwiOjEyMywidWlFbGVtZW50Ijp7Im5hbWUiOiJwbGFjZUNhcmRNaW5pIiwib3duZXJOYW1lIjoic2VhcmNoUmVzdWx0c0xpc3QiLCJwb3NpdGlvbiI6MX0sInBsYWNlSXRlbSI6eyJhZHNJZCI6IjEyNTg3NDQ2MjQ0NTk5OTc0NDAiLCJlbnRpdHkiOnsiaWQiOiI3MDAwMDAwMTEwMzU2NTI3NSIsInR5cGUiOiJicmFuY2giLCJzZWdtZW50SW5mbyI6eyJiYXNlTG9jYWxlIjoicnVfUlUiLCJzZWdtZW50SWQiOiIxNiJ9fSwiZ2VvUG9zaXRpb24iOnsibG9uIjo1NC4xNDA5NDMsImxhdCI6NTYuNzc0MTAyfSwicmVsZXZhbmNlIjoxMS40NzY1NjI1LCJhZHNTZWFyY2giOmZhbHNlLCJtYWluUnVicmljIjoiNjY3IiwiaXNEZWxldGVkIjpmYWxzZSwib3JnIjoiNzAwMDAwMDExMDM1NjUyNzQiLCJoYXNNb2RlbCI6ZmFsc2UsInJlbGV2YW5jZURhdGEiOmZhbHNlLCJyZXN1bHRDbGFzcyI6MSwicG9zaXRpb24iOjF9fQ%3D%3D" target="_blank" rel="noopener">
+        <span class="geo-ico gis">2GIS</span> Отзывы в 2GIS
+      </a>
+    </div>
+  </section>
+
+  <section class="links">
+    <a class="link-card" href="https://vk.ru/timur_korall" target="_blank" rel="noopener">
+      <span class="ico vk"><i class="fa-brands fa-vk"></i></span>
+      <span class="txt"><b>Сообщество в ВК</b></span>
+      <i class="fa-solid fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="link-card" href="https://m.vk.ru/@timur_korall-kakie-vidy-remonta-my-osuschestvlyaem" target="_blank" rel="noopener">
+      <span class="ico"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+      <span class="txt"><b>Услуги</b></span>
+      <i class="fa-solid fa-chevron-right arrow"></i>
+    </a>
+
+    <div class="link-card static">
+      <span class="ico clock"><i class="fa-regular fa-clock"></i></span>
+      <span class="txt"><small>Режим работы</small><b>Ежедневно с 10:00 до 19:00</b></span>
+    </div>
+
+    <a class="link-card" href="tel:+79223000205">
+      <span class="ico phone"><i class="fa-solid fa-phone"></i></span>
+      <span class="txt"><b>Позвонить</b></span>
+      <i class="fa-solid fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="link-card" href="https://vk.ru/timurkorall" target="_blank" rel="noopener">
+      <span class="ico user"><i class="fa-solid fa-user"></i></span>
+      <span class="txt"><b>Владелец</b></span>
+      <i class="fa-solid fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="link-card" href="https://vk.ru/verhaz" target="_blank" rel="noopener">
+      <span class="ico user"><i class="fa-solid fa-user-tie"></i></span>
+      <span class="txt"><b>Руководитель</b></span>
+      <i class="fa-solid fa-chevron-right arrow"></i>
+    </a>
+  </section>
+
+  <footer>© Все для сотиков · Ремонт телефонов · г. Чайковский</footer>
+
+</main>
+</body>
+</html>
